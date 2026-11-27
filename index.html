@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="RUMAE — scented candles made with care. Find your quiet moment.">
+<title>RUMAE — Find Your Quiet</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap');
+:root{--ink:#342b25;--muted:#81746a;--cream:#f7f3ed;--sand:#e9dfd2;--brown:#79604d;--line:#ded4c8}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:'DM Sans',sans-serif}a{color:inherit;text-decoration:none}
+.topline{text-align:center;background:#ded0bf;padding:10px;font-size:11px;letter-spacing:1.5px}
+.nav{height:76px;padding:0 7%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);background:#f7f3edee;position:sticky;top:0;z-index:5;backdrop-filter:blur(12px)}
+.logo{font-family:'Playfair Display',serif;font-size:27px;letter-spacing:3px}.navlinks{display:flex;gap:30px;font-size:12px;color:#66594f}.navlinks a:hover{color:#a27653}
+.navcta,.btn{display:inline-block;background:var(--ink);color:#fff;padding:13px 20px;font-size:11px;letter-spacing:1px;text-transform:uppercase;transition:.2s;border:1px solid var(--ink);cursor:pointer}.navcta:hover,.btn:hover{background:#8a6c53;border-color:#8a6c53;transform:translateY(-2px)}
+.hero{min-height:620px;display:grid;grid-template-columns:1fr 1fr;padding:55px 7% 65px;gap:5%;align-items:center}.eyebrow{font-size:10px;letter-spacing:2.5px;color:var(--brown);text-transform:uppercase}
+.hero h1{font:500 clamp(52px,6vw,82px)/1.04 'Playfair Display',serif;margin:22px 0}.hero p{color:var(--muted);line-height:1.9;font-size:14px;max-width:430px}.actions{display:flex;gap:12px;align-items:center;margin-top:30px;flex-wrap:wrap}.btn.secondary{background:transparent;color:var(--ink);border:1px solid #bcae9f}.hero-note{margin-top:55px;font-size:10px;letter-spacing:2px;color:#9a8c80}
+.hero-image{height:510px;background:linear-gradient(0deg,#3c2d23aa,#3c2d2300 55%),url('https://images.unsplash.com/photo-1603006905003-be475563bc59?auto=format&fit=crop&w=1200&q=85') center/cover;position:relative}.image-caption{position:absolute;bottom:25px;left:28px;color:white;font:24px 'Playfair Display',serif}
+.section{padding:95px 9%}.story{display:grid;grid-template-columns:1fr 1fr;gap:10%;align-items:center;background:#eee7de}.story h2,.section-title{font:500 clamp(38px,4vw,54px)/1.12 'Playfair Display',serif;margin:16px 0}.story p,.intro{font-size:14px;line-height:2;color:var(--muted)}.story-photo{height:440px;background:url('https://images.unsplash.com/photo-1602874801007-bd458bb1b8b6?auto=format&fit=crop&w=1000&q=85') center/cover}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:35px;margin-top:45px}.feature{border-top:1px solid var(--line);padding-top:20px}.feature small{color:#a58b75;letter-spacing:2px}.feature h3{font:24px 'Playfair Display',serif;margin:12px 0}.feature p{font-size:13px;line-height:1.8;color:var(--muted)}
+.collection{text-align:center}.collection .intro{max-width:520px;margin:0 auto 38px}.products{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;text-align:left;margin-top:42px}.product{background:#f0e9e0;padding:12px 12px 22px}.product-image{height:245px;background-size:cover;background-position:center;position:relative}.product:nth-child(1) .product-image{background-image:url('https://images.unsplash.com/photo-1603006905003-be475563bc59?auto=format&fit=crop&w=700&q=85')}.product:nth-child(2) .product-image{background-image:url('https://images.unsplash.com/photo-1603905179139-d5c2f1f6b7a2?auto=format&fit=crop&w=700&q=85')}.product:nth-child(3) .product-image{background-image:url('https://images.unsplash.com/photo-1602523961358-f9f03dd557db?auto=format&fit=crop&w=700&q=85')}.product:nth-child(4) .product-image{background-image:url('https://images.unsplash.com/photo-1602874801007-bd458bb1b8b6?auto=format&fit=crop&w=700&q=85')}
+.tag{position:absolute;top:12px;left:12px;background:#f7f3ed;padding:7px 10px;font-size:9px;letter-spacing:1px}.product h3{font:22px 'Playfair Display',serif;margin:18px 4px 5px}.notes{font-size:11px;color:var(--muted);margin:0 4px}.price{font-size:13px;margin:14px 4px}.product-link{font-size:10px;letter-spacing:1px;text-transform:uppercase;margin:0 4px;border-bottom:1px solid #9c8875;padding-bottom:4px}
+.quote{background:#dfd3c5;text-align:center;padding:95px 20px}.quote blockquote{font:clamp(30px,4vw,48px)/1.2 'Playfair Display',serif;margin:18px auto;max-width:700px}.quote p{font-size:11px;letter-spacing:2px;color:#76675b}
+.gallery{display:grid;grid-template-columns:1.1fr .9fr .9fr;gap:15px;margin-top:40px}.gallery div{height:320px;background-size:cover;background-position:center}.gallery div:nth-child(1){background-image:url('https://images.unsplash.com/photo-1603006905003-be475563bc59?auto=format&fit=crop&w=900&q=85')}.gallery div:nth-child(2){background-image:url('https://images.unsplash.com/photo-1603905179139-d5c2f1f6b7a2?auto=format&fit=crop&w=800&q=85')}.gallery div:nth-child(3){background-image:url('https://images.unsplash.com/photo-1602874801007-bd458bb1b8b6?auto=format&fit=crop&w=800&q=85')}
+.contact{background:#eee7de;text-align:center}.contact p{color:var(--muted);font-size:14px;line-height:1.8;max-width:500px;margin:0 auto 28px}.contact-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+footer{padding:50px 8% 25px;background:#342b25;color:#eee5db}.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:35px}.footer-logo{font:32px 'Playfair Display',serif;letter-spacing:3px}.footer-intro{font-size:12px;line-height:1.8;color:#c4b7aa;max-width:260px}.footer-col h4{font-size:10px;letter-spacing:2px;font-weight:500;margin:8px 0 18px}.footer-col a,.footer-col p{display:block;font-size:12px;color:#c4b7aa;margin:10px 0}.footer-col a:hover{color:white}.copyright{border-top:1px solid #66594f;margin-top:40px;padding-top:20px;display:flex;justify-content:space-between;color:#b9aa9c;font-size:10px;letter-spacing:1px}
+@media(max-width:850px){.nav{padding:0 5%}.navlinks{gap:13px}.navlinks a{font-size:10px}.navcta{display:none}.hero{padding:40px 6%;gap:25px}.hero-image{height:420px}.products{grid-template-columns:repeat(2,1fr)}.footer-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.topline{font-size:9px}.nav{height:auto;min-height:68px;flex-wrap:wrap;padding:14px 5%;gap:12px}.logo{font-size:24px}.navlinks{order:3;width:100%;justify-content:space-between;gap:8px}.hero{grid-template-columns:1fr;padding-top:48px}.hero-image{height:380px}.hero-note{margin-top:30px}.section{padding:68px 7%}.story{grid-template-columns:1fr}.story-photo{height:320px;order:-1}.features{grid-template-columns:1fr;gap:20px}.products{gap:10px}.product{padding:8px 8px 17px}.product-image{height:190px}.product h3{font-size:19px}.gallery{grid-template-columns:1fr 1fr}.gallery div{height:220px}.gallery div:first-child{grid-column:span 2}.footer-grid{grid-template-columns:1fr 1fr}.footer-grid>div:first-child{grid-column:span 2}.copyright{gap:12px;flex-direction:column}}
+</style>
+</head>
+<body>
+<div class="topline">A LITTLE WARMTH FOR YOUR EVERYDAY MOMENTS ✦ FREE YOURSELF TO SLOW DOWN</div>
+<nav class="nav">
+<a class="logo" href="#home">RUMAE®</a>
+<div class="navlinks"><a href="#home">Home</a><a href="#story">Our Story</a><a href="#collection">Collection</a><a href="#gallery">Gallery</a><a href="#contact">Contact</a></div>
+<a class="navcta" href="https://id.shp.ee/Dj7jJoxf" target="_blank" rel="noopener">Shop on Shopee ↗</a>
+</nav>
+<main>
+<section class="hero" id="home">
+<div><div class="eyebrow">SCENTED CANDLES · MADE WITH CARE</div><h1>Find your<br>quiet moment.</h1><p>A gentle glow, a familiar comfort. Bring warmth into your space with thoughtfully crafted scents by RUMAE.</p>
+<div class="actions"><a class="btn" href="#collection">Explore collection ↗</a><a class="btn secondary" href="#story">Our philosophy →</a></div>
+<div class="hero-note">MADE FOR SLOWER, SOFTER LIVING</div></div>
+<div class="hero-image"><div class="image-caption">Warmth in every detail</div></div>
+</section>
+<section class="section story" id="story">
+<div><div class="eyebrow">A NOTE FROM RUMAE ✳</div><h2>More than a scent.<br>A feeling of home.</h2><p>Terinspirasi dari kata “rumah”, RUMAE percaya bahwa kenyamanan sering hadir melalui hal-hal sederhana. Cahaya lilin yang lembut, aroma yang menenangkan, dan waktu untuk kembali terhubung dengan diri sendiri.</p><a class="btn secondary" href="#collection">Get to know us →</a></div>
+<div class="story-photo" role="img" aria-label="Lilin aromaterapi di ruang bernuansa hangat"></div>
+</section>
+<section class="section">
+<div class="eyebrow">THE LITTLE THINGS THAT MATTER</div><div class="features">
+<div class="feature"><small>01</small><h3>Thoughtful fragrance</h3><p>Aroma pilihan untuk menemani suasana dan cerita di setiap ruang.</p></div>
+<div class="feature"><small>02</small><h3>Everyday comfort</h3><p>Sentuhan hangat yang membuat momen sederhana terasa lebih berarti.</p></div>
+<div class="feature"><small>03</small><h3>Made with intention</h3><p>Dikurasi dengan perhatian pada detail, kualitas, dan pengalaman.</p></div>
+</div>
+</section>
+<section class="section collection" id="collection">
+<div class="eyebrow">THE SIGNATURE COLLECTION</div><h2 class="section-title">Scents to stay.</h2><p class="intro">Temukan aroma yang sesuai dengan suasana hati dan ruang favoritmu. Pilih wangi yang paling menggambarkan momenmu.</p>
+<div class="products">
+<article class="product"><div class="product-image"><span class="tag">BESTSELLER</span></div><h3>Calm Dawn</h3><p class="notes">Lavender · Soft musk</p><div class="price">Rp89.000</div><a class="product-link" href="https://id.shp.ee/Dj7jJoxf" target="_blank" rel="noopener">Discover on Shopee ↗</a></article>
+<article class="product"><div class="product-image"></div><h3>Vanilla Haze</h3><p class="notes">Vanilla · Amber</p><div class="price">Rp95.000</div><a class="product-link" href="https://id.shp.ee/Dj7jJoxf" target="_blank" rel="noopener">Discover on Shopee ↗</a></article>
+<article class="product"><div class="product-image"></div><h3>Morning Linen</h3><p class="notes">Cotton · White tea</p><div class="price">Rp89.000</div><a class="product-link" href="https://id.shp.ee/Dj7jJoxf" target="_blank" rel="noopener">Discover on Shopee ↗</a></article>
+<article class="product"><div class="product-image"></div><h3>Golden Hour</h3><p class="notes">Sandalwood · Cedar</p><div class="price">Rp99.000</div><a class="product-link" href="https://id.shp.ee/Dj7jJoxf" target="_blank" rel="noopener">Discover on Shopee ↗</a></article>
+</div>
+<div style="margin-top:38px"><a class="btn" href="https://id.shp.ee/Dj7jJoxf" target="_blank" rel="noopener">Shop all products on Shopee ↗</a></div>
+</section>
+<section class="quote"><div class="eyebrow">A LITTLE REMINDER</div><blockquote>“Let the little things<br>bring you back to you.”</blockquote><p>RUMAE — A SOFTER KIND OF EVERYDAY.</p></section>
+<section class="section" id="gallery"><div class="eyebrow">A SPACE TO UNWIND</div><h2 class="section-title">The art of slowing down.</h2><p class="intro">Small rituals. Gentle light. A little space to breathe.</p><div class="gallery"><div></div><div></div><div></div></div></section>
+<section class="section contact" id="contact"><div class="eyebrow">LET'S MAKE ROOM FOR CALM</div><h2 class="section-title">A little light<br>goes a long way.</h2><p>Ingin tahu lebih banyak tentang RUMAE atau produk kami? Hubungi kami melalui kanal berikut atau kunjungi toko Shopee kami.</p><div class="contact-actions"><a class="btn" href="https://id.shp.ee/Dj7jJoxf" target="_blank" rel="noopener">Visit our Shopee ↗</a><a class="btn secondary" href="https://wa.me/6289510169998" target="_blank" rel="noopener">Say hello on WhatsApp ↗</a></div></section>
+</main>
+<footer><div class="footer-grid">
+<div><div class="footer-logo">RUMAE®</div><p class="footer-intro">Find comfort in the everyday. A gentle glow, a familiar comfort, and a little room to breathe.</p></div>
+<div class="footer-col"><h4>EXPLORE</h4><a href="#home">Home</a><a href="#story">Our Story</a><a href="#collection">Collection</a><a href="#gallery">Gallery</a></div>
+<div class="footer-col"><h4>CONTACT</h4><p>South Tangerang, Indonesia</p><a href="mailto:hello@rumae.id">hello@rumae.id</a><a href="https://wa.me/6289510169998">WhatsApp: +62 895-1016-9998</a></div>
+<div class="footer-col"><h4>SHOP & FOLLOW</h4><a href="https://id.shp.ee/Dj7jJoxf" target="_blank" rel="noopener">Shopee Store ↗</a><a href="https://www.instagram.com/rumae.home/" target="_blank" rel="noopener">@rumae.home ↗</a><p>Monday — Saturday<br>09.00 — 17.00 WIB</p></div>
+</div><div class="copyright"><span>© RUMAE. MADE WITH INTENTION.</span><span>FIND COMFORT IN THE EVERYDAY.</span></div></footer>
+</body></html>
